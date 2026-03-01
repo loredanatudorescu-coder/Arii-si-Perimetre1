@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Test – Arii si Perimetre</title>
+<style>
+body { font-family: Arial; background:#f4f6f7; padding:20px; }
+.container { background:white; padding:20px; border-radius:10px; max-width:800px; margin:auto; }
+h1 { text-align:center; }
+.question { margin-bottom:15px; }
+button { padding:10px 15px; background:#2e86c1; color:white; border:none; border-radius:5px; cursor:pointer; }
+button:hover { background:#1b4f72; }
+.result { font-weight:bold; margin-top:20px; font-size:18px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Test – Arii și Perimetre</h1>
+<p><b>Instrucțiuni:</b> Alege răspunsul corect.</p>
+
+<form id="quizForm">
+
+<div class="question">
+1. Perimetrul unui pătrat cu latura 6 cm este:
+<br><input type="radio" name="q1" value="a"> 12 cm
+<br><input type="radio" name="q1" value="b"> 24 cm
+<br><input type="radio" name="q1" value="c"> 36 cm
+<br><input type="radio" name="q1" value="d"> 18 cm
+</div>
+
+<div class="question">
+2. Aria unui pătrat cu latura 5 cm este:
+<br><input type="radio" name="q2" value="a"> 10 cm²
+<br><input type="radio" name="q2" value="b"> 20 cm²
+<br><input type="radio" name="q2" value="c"> 25 cm²
+<br><input type="radio" name="q2" value="d"> 15 cm²
+</div>
+
+<div class="question">
+3. Perimetrul unui dreptunghi cu L=8 cm și l=3 cm este:
+<br><input type="radio" name="q3" value="a"> 22 cm
+<br><input type="radio" name="q3" value="b"> 24 cm
+<br><input type="radio" name="q3" value="c"> 16 cm
+<br><input type="radio" name="q3" value="d"> 20 cm
+</div>
+
+<div class="question">
+4. Aria dreptunghiului cu L=7 cm și l=4 cm este:
+<br><input type="radio" name="q4" value="a"> 11 cm²
+<br><input type="radio" name="q4" value="b"> 28 cm²
+<br><input type="radio" name="q4" value="c"> 22 cm²
+<br><input type="radio" name="q4" value="d"> 14 cm²
+</div>
+
+<div class="question">
+5. Aria unui triunghi cu baza 10 cm și înălțimea 6 cm este:
+<br><input type="radio" name="q5" value="a"> 30 cm²
+<br><input type="radio" name="q5" value="b"> 60 cm²
+<br><input type="radio" name="q5" value="c"> 16 cm²
+<br><input type="radio" name="q5" value="d"> 40 cm²
+</div>
+
+<div class="question">
+6. Perimetrul unui triunghi cu laturile 5 cm, 6 cm și 7 cm este:
+<br><input type="radio" name="q6" value="a"> 18 cm
+<br><input type="radio" name="q6" value="b"> 16 cm
+<br><input type="radio" name="q6" value="c"> 17 cm
+<br><input type="radio" name="q6" value="d"> 15 cm
+</div>
+
+<div class="question">
+7. Aria unui cerc cu raza 3 cm (π≈3,14) este:
+<br><input type="radio" name="q7" value="a"> 28,26 cm²
+<br><input type="radio" name="q7" value="b"> 18,84 cm²
+<br><input type="radio" name="q7" value="c"> 9,42 cm²
+<br><input type="radio" name="q7" value="d"> 12,56 cm²
+</div>
+
+<div class="question">
+8. Perimetrul unui cerc cu raza 4 cm (π≈3,14) este:
+<br><input type="radio" name="q8" value="a"> 25,12 cm
+<br><input type="radio" name="q8" value="b"> 12,56 cm
+<br><input type="radio" name="q8" value="c"> 16 cm
+<br><input type="radio" name="q8" value="d"> 20 cm
+</div>
+
+<div class="question">
+9. Aria unui romb cu diagonalele 10 cm și 6 cm este:
+<br><input type="radio" name="q9" value="a"> 30 cm²
+<br><input type="radio" name="q9" value="b"> 60 cm²
+<br><input type="radio" name="q9" value="c"> 16 cm²
+<br><input type="radio" name="q9" value="d"> 40 cm²
+</div>
+
+<div class="question">
+10. Aria unui paralelogram cu baza 9 cm și înălțimea 5 cm este:
+<br><input type="radio" name="q10" value="a"> 45 cm²
+<br><input type="radio" name="q10" value="b"> 14 cm²
+<br><input type="radio" name="q10" value="c"> 28 cm²
+<br><input type="radio" name="q10" value="d"> 36 cm²
+</div>
+
+<br>
+<button type="button" onclick="calculateScore()">Trimite</button>
+
+<div class="result" id="result"></div>
+
+</form>
+</div>
+
+<script>
+function calculateScore() {
+let answers = {
+q1: "b",
+q2: "c",
+q3: "a",
+q4: "b",
+q5: "a",
+q6: "a",
+q7: "a",
+q8: "a",
+q9: "a",
+q10: "a"
+};
+
+let score = 0;
+for (let key in answers) {
+let radios = document.getElementsByName(key);
+for (let radio of radios) {
+if (radio.checked && radio.value === answers[key]) {
+score++;
+}
+}
+}
+
+document.getElementById("result").innerHTML =
+"Scor final: " + score + " / 10 puncte";
+}
+</script>
+
+</body>
+</html>
